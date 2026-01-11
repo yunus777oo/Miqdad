@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelişmiş Düzeltme Portalı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #0f0f1a;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+        .bg-animate {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1e2a4a 0%, #0f0f1a 100%);
+            z-index: -2;
+        }
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.1;
+            z-index: -1;
+            animation: move 20s linear infinite;
+        }
+        @keyframes move {
+            from { background-position: 0 0; }
+            to { background-position: 500px 500px; }
+        }
+        .container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            padding: 60px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .label {
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            color: #6c5ce7;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 700;
+        }
+        .wrong-container {
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .wrong-name {
+            font-size: 2rem;
+            color: #ff4757;
+            text-decoration: line-through;
+            opacity: 0.6;
+            font-weight: 400;
+            filter: blur(0.5px);
+        }
+        .correct-container {
+            position: relative;
+        }
+        .correct-name {
+            font-size: 5rem;
+            background: linear-gradient(to bottom, #fff 30%, #a29bfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+        .glow-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.2) 0%, transparent 70%);
+            z-index: -1;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        .status-bar {
+            margin-top: 40px;
+            height: 4px;
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .status-progress {
+            height: 100%;
+            width: 100%;
+            background: #6c5ce7;
+            box-shadow: 0 0 20px #6c5ce7;
+            animation: load 2s ease-out;
+        }
+        @keyframes load {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+        .verified-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 30px;
+            color: #55efc4;
+            font-weight: 600;
+        }
+        .check-icon {
+            width: 20px;
+            height: 20px;
+            background: #55efc4;
+            clip-path: polygon(14% 44%, 0 58%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animate"></div>
+    <div class="particles"></div>
+    
+    <div class="container">
+        <div class="wrong-container">
+            <span class="label">Geçersiz Veri</span>
+            <div class="wrong-name">İbrahim Fikret Efe</div>
+        </div>
+
+        <div class="correct-container">
+            <div class="glow-effect"></div>
+            <span class="label">Doğrulanmış Kimlik</span>
+            <div class="correct-name">Düzünə Miqdad</div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-progress"></div>
+        </div>
+
+        <div class="verified-badge">
+            <div class="check-icon"></div>
+            SİSTEM TARAFINDAN ONAYLANDI
+        </div>
+    </div>
+</body>
+</html>
